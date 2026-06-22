@@ -2,12 +2,19 @@ import { createServer } from "node:http";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { spawn } from "node:child_process";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
 const srcDir = path.join(root, "src");
 const dataPath = path.join(srcDir, "_data", "site.json");
 const port = Number(process.env.ADMIN_PORT || 3340);
+const npmCommand = process.platform === "win32" ? "npm.cmd" : "npm";
+const commands = {
+  build: ["run", "build"],
+  deployDryRun: ["run", "deploy:dry-run"],
+  deploy: ["run", "deploy"]
+};
 
 function readData() {
   return JSON.parse(readFileSync(dataPath, "utf8"));
@@ -42,6 +49,36 @@ async function readBody(req) {
   return raw ? JSON.parse(raw) : {};
 }
 
+function runNpmScript(name) {
+  return new Promise((resolve, reject) => {
+    const args = commands[name];
+    if (!args) {
+      reject(new Error("Unknown command"));
+      return;
+    }
+    const child = spawn(npmCommand, args, {
+      cwd: root,
+      shell: true,
+      windowsHide: true
+    });
+    const output = [];
+    child.stdout.on("data", (data) => output.push(data.toString()));
+    child.stderr.on("data", (data) => output.push(data.toString()));
+    child.on("error", (error) => {
+      error.output = output.join("").trim();
+      reject(error);
+    });
+    child.on("exit", (code) => {
+      const text = output.join("").trim();
+      if (code) {
+        reject(new Error(text || `Command failed with exit code ${code}`));
+        return;
+      }
+      resolve(text || "Done.");
+    });
+  });
+}
+
 function html() {
   return `<!doctype html>
 <html lang="en">
@@ -73,6 +110,9 @@ function html() {
     .item { display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
     .item-actions { display:flex; justify-content:flex-end; }
     .muted { color: var(--muted); }
+    .command-output { min-height: 120px; max-height: 260px; overflow: auto; white-space: pre-wrap; border: 1px solid var(--line); background: #050708; padding: 12px; color: var(--muted); }
+    .danger { border-color: #ff8f73; color: #ff8f73; }
+    .danger:hover { background: #ff8f73; color: var(--bg); }
     @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } header { align-items:flex-start; flex-direction:column; } }
   </style>
 </head>
@@ -100,6 +140,7 @@ function html() {
         <div class="grid">
           <label>Site Title<input id="siteTitle"></label>
           <label>Short Title<input id="shortTitle"></label>
+          <label>Favicon URL<input id="favicon"></label>
           <label>Tagline<input id="tagline"></label>
           <label>Contact Email<input id="contactEmail"></label>
           <label>Mailing List URL<input id="mailingListUrl"></label>
@@ -117,9 +158,10 @@ function html() {
                 <option value="gallery">Gallery image</option>
               </select>
             </label>
-            <label>Image File<input id="imageUpload" type="file" accept="image/*"></label>
+            <label>Image File<input id="imageUpload" type="file" accept="image/*,.ico"></label>
           </div>
           <button id="uploadImage">Upload Image</button>
+          <button id="uploadFavicon">Upload As Favicon</button>
           <p class="muted" id="uploadResult"></p>
         </div>
       </section>
@@ -155,6 +197,17 @@ function html() {
         <button id="save">Save</button>
         <button id="reload">Reload</button>
       </div>
+
+      <section class="panel">
+        <h2>Build / Deploy</h2>
+        <p class="muted">Build checks the generated site. Deploy uploads it to DreamHost using this folder's .env.</p>
+        <div class="row">
+          <button id="buildSite">Build</button>
+          <button id="dryRunDeploy">Deploy Dry Run</button>
+          <button id="deploySite" class="danger">Deploy Live</button>
+        </div>
+        <pre id="commandOutput" class="command-output">No command run yet.</pre>
+      </section>
     </main>
   </div>
 
@@ -189,6 +242,7 @@ function html() {
     function render() {
       $("siteTitle").value = data.siteTitle || "";
       $("shortTitle").value = data.shortTitle || "";
+      $("favicon").value = data.favicon || "";
       $("tagline").value = data.tagline || "";
       $("contactEmail").value = data.contactEmail || "";
       $("mailingListUrl").value = data.mailingListUrl || "";
@@ -231,6 +285,7 @@ function html() {
     function collectForm() {
       data.siteTitle = $("siteTitle").value;
       data.shortTitle = $("shortTitle").value;
+      data.favicon = $("favicon").value;
       data.tagline = $("tagline").value;
       data.contactEmail = $("contactEmail").value;
       data.mailingListUrl = $("mailingListUrl").value;
@@ -279,6 +334,35 @@ function html() {
       $("heroImage").value = $("uploadTarget").value === "uploads" ? result.url : $("heroImage").value;
     }
 
+    async function uploadFavicon() {
+      const file = $("imageUpload").files[0];
+      if (!file) {
+        alert("Choose an image first.");
+        return;
+      }
+      const dataUrl = await new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.readAsDataURL(file);
+      });
+      const result = await api("/api/upload", {
+        method: "POST",
+        body: JSON.stringify({ target: "uploads", name: file.name, dataUrl })
+      });
+      $("favicon").value = result.url;
+      $("uploadResult").textContent = "Favicon uploaded: " + result.url;
+    }
+
+    async function runCommand(name) {
+      $("commandOutput").textContent = "Running " + name + "...";
+      try {
+        const result = await api("/api/run", { method: "POST", body: JSON.stringify({ command: name }) });
+        $("commandOutput").textContent = result.output || "Done.";
+      } catch (error) {
+        $("commandOutput").textContent = error.message;
+      }
+    }
+
     document.querySelectorAll("[data-tab]").forEach((button) => button.addEventListener("click", () => showTab(button.dataset.tab)));
     document.body.addEventListener("click", (event) => {
       const remove = event.target.closest("[data-remove]");
@@ -295,6 +379,10 @@ function html() {
     $("save").addEventListener("click", save);
     $("reload").addEventListener("click", load);
     $("uploadImage").addEventListener("click", uploadImage);
+    $("uploadFavicon").addEventListener("click", uploadFavicon);
+    $("buildSite").addEventListener("click", () => runCommand("build"));
+    $("dryRunDeploy").addEventListener("click", () => runCommand("deployDryRun"));
+    $("deploySite").addEventListener("click", () => runCommand("deploy"));
     load().catch((error) => alert(error.message));
   </script>
 </body>
@@ -328,6 +416,12 @@ const server = createServer(async (req, res) => {
       mkdirSync(dir, { recursive: true });
       writeFileSync(path.join(dir, filename), Buffer.from(match[2], "base64"));
       send(res, 200, { ok: true, url: `/images/${target}/${filename}` });
+      return;
+    }
+    if (req.method === "POST" && url.pathname === "/api/run") {
+      const body = await readBody(req);
+      const output = await runNpmScript(body.command);
+      send(res, 200, { ok: true, output });
       return;
     }
     send(res, 404, { error: "Not found" });
