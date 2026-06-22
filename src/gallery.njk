@@ -1,0 +1,21 @@
+---
+layout: base.njk
+title: Gallery
+permalink: /gallery/index.html
+---
+
+<main class="page-shell">
+  <section class="page-intro">
+    <p class="eyebrow">Gallery</p>
+    <h1>Gallery</h1>
+    <p>Photos load in as you scroll. Click any image to open it full-screen.</p>
+  </section>
+
+  <div id="gallery" class="mosaic-grid" aria-live="polite"></div>
+</main>
+
+<script>
+  const IMAGES = {{ galleryImages | dump | safe }};
+  const IMAGE_PATH = "/images/gallery/";
+</script>
+<script src="/gallery.js"></script>

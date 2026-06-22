@@ -1,0 +1,57 @@
+{
+  "siteTitle": "RAO Astral Ocean",
+  "shortTitle": "RAO",
+  "tagline": "Queens / psychedelic jazz / math rock",
+  "hero": {
+    "titleLines": ["RAO", "Astral", "Ocean"],
+    "text": "We are RAO, a band based in Queens. We play psychedelic, jazz, and math rock. But really it's just ocean music.",
+    "image": "/images/gallery/DSCF1849-resized.jpg",
+    "imageAlt": "RAO performing live on stage"
+  },
+  "about": {
+    "heading": "About This Project",
+    "text": "We are RAO, a band based in Queens. We play psychedelic, jazz, and math rock. But really it's just ocean music. It's spiritual, it's cosmic, and we want to take you on a journey."
+  },
+  "contactEmail": "raoastralocean@gmail.com",
+  "mailingListUrl": "https://forms.gle/P36bydGbaK2X4PDs9",
+  "bandcampEmbed": "https://bandcamp.com/EmbeddedPlayer/track=2810984224/size=large/bgcol=333333/linkcol=4ec5ec/tracklist=false/transparent=true/",
+  "emptyShowsText": "No shows scheduled at the moment.",
+  "members": [
+    {
+      "name": "Zarif Hasan",
+      "role": "Guitar",
+      "group": "main",
+      "image": "",
+      "bio": ""
+    },
+    {
+      "name": "Kshitiz Risal",
+      "role": "Bass",
+      "group": "main",
+      "image": "",
+      "bio": ""
+    },
+    {
+      "name": "Jeffrey Almonte",
+      "role": "Drums",
+      "group": "main",
+      "image": "",
+      "bio": ""
+    }
+  ],
+  "collaborators": [],
+  "shows": [],
+  "videos": [
+    { "title": "Live at The Tubs", "youtubeId": "hPtHoA2epfs" },
+    { "title": "Tiny Bus Concert", "youtubeId": "-NhxLuqyXb4" },
+    { "title": "With TEN at Pete's Candy Store", "youtubeId": "DnHWNeYjhso" },
+    { "title": "Live at the Wild Goose", "youtubeId": "mbWhN1LBllg" }
+  ],
+  "socialLinks": [
+    { "label": "Patreon", "url": "https://www.patreon.com/user?u=80058409" },
+    { "label": "Instagram", "url": "https://www.instagram.com/raoastralocean/" },
+    { "label": "Spotify", "url": "https://open.spotify.com/artist/5bb81XzuY7aZNUid1hCquB?si=Zsq-kfZzTwqW-m-b_woEWw" },
+    { "label": "Apple Music", "url": "https://music.apple.com/us/artist/rao/1794053505" },
+    { "label": "YouTube", "url": "https://www.youtube.com/@RAOAstralOcean" }
+  ]
+}

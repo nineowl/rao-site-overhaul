@@ -1,0 +1,28 @@
+---
+layout: base.njk
+title: Music
+permalink: /music/index.html
+---
+
+<main class="page-shell music-page">
+  <section class="page-intro">
+    <p class="eyebrow">Music</p>
+    <h1>Music</h1>
+    <p>Listen on Bandcamp or use the streaming links below.</p>
+  </section>
+
+  <section class="music-layout">
+    <div class="embed-frame">
+      <iframe src="{{ site.bandcampEmbed }}" seamless></iframe>
+    </div>
+
+    <div class="copy-block stream-panel">
+      <h2>Links</h2>
+      <div class="stacked-links">
+        {% for link in site.socialLinks %}
+          <a href="{{ link.url }}">{{ link.label }}</a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+</main>

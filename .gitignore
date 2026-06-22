@@ -1,0 +1,17 @@
+data/site.json.bak
+work/
+node_modules/
+_site/
+.env
+
+# Old PHP/static copy kept on disk as reference, not part of the 11ty site.
+/data/
+/images/
+/includes/
+/legacy/
+/*.php
+/footer.html
+/nav.html
+/gallery.js
+/script.js
+/style.css

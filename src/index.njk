@@ -1,0 +1,81 @@
+---
+layout: base.njk
+title: RAO Astral Ocean
+home: true
+---
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">{{ site.tagline }}</p>
+      <h1>
+        {% for line in site.hero.titleLines %}
+          <span>{{ line }}</span>
+        {% endfor %}
+      </h1>
+      <p class="hero-text">{{ site.hero.text }}</p>
+      <div class="hero-actions">
+        <a class="button-link" href="/music/">Listen</a>
+        <a class="button-link ghost" href="/video/">Watch</a>
+      </div>
+    </div>
+    <figure class="hero-image">
+      <img src="{{ site.hero.image }}" alt="{{ site.hero.imageAlt }}">
+    </figure>
+  </section>
+
+  <section class="split-section">
+    <div>
+      <p class="eyebrow">About</p>
+      <h2>{{ site.about.heading }}</h2>
+    </div>
+    <div class="copy-block">
+      <p>{{ site.about.text }}</p>
+    </div>
+  </section>
+
+  <section class="split-section compact-section">
+    <div>
+      <p class="eyebrow">Upcoming Shows</p>
+      <h2>Shows</h2>
+    </div>
+    <div class="list-panel">
+      {% if site.shows.length %}
+        {% for show in site.shows %}
+          <article class="show-row">
+            <div>
+              {% if show.title %}
+                <strong>{{ show.title }}</strong>
+              {% endif %}
+              <strong>{{ show.date | readableDate }}{% if show.time %} / {{ show.time }}{% endif %}</strong>
+              <span>{{ show.venue }}{% if show.location %} - {{ show.location }}{% endif %}</span>
+            </div>
+            {% if show.url %}
+              <a href="{{ show.url }}">More Info</a>
+            {% endif %}
+          </article>
+        {% endfor %}
+      {% else %}
+        <p class="empty-state">{{ site.emptyShowsText }}</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="feature-grid">
+    <a class="feature-card" href="/members/">
+      <span>01</span>
+      <strong>Members</strong>
+      <p>Current lineup and collaborators.</p>
+    </a>
+    <a class="feature-card" href="/gallery/">
+      <span>02</span>
+      <strong>Gallery</strong>
+      <p>Live photos and band images.</p>
+    </a>
+    <a class="feature-card" href="{{ site.mailingListUrl }}">
+      <span>03</span>
+      <strong>Mailing List</strong>
+      <p>Sign up through the current Google Form.</p>
+    </a>
+  </section>
+</main>

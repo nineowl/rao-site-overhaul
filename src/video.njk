@@ -1,0 +1,22 @@
+---
+layout: base.njk
+title: Video
+permalink: /video/index.html
+---
+
+<main class="page-shell">
+  <section class="page-intro">
+    <p class="eyebrow">Video</p>
+    <h1>Video</h1>
+    <p>Live videos and performance recordings.</p>
+  </section>
+
+  <section class="video-grid" aria-label="RAO videos">
+    {% for video in site.videos %}
+      <article class="video-item">
+        <iframe src="https://www.youtube.com/embed/{{ video.youtubeId }}" title="{{ video.title }}" allowfullscreen></iframe>
+        <h2>{{ video.title }}</h2>
+      </article>
+    {% endfor %}
+  </section>
+</main>

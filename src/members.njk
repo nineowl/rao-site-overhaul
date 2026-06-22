@@ -1,0 +1,52 @@
+---
+layout: base.njk
+title: Members
+permalink: /members/index.html
+---
+
+<main class="page-shell">
+  <section class="page-intro">
+    <p class="eyebrow">Members</p>
+    <h1>Members</h1>
+    <p>Main lineup{% if site.collaborators.length %} and collaborators{% endif %}.</p>
+  </section>
+
+  <section class="member-grid">
+    {% for member in site.members %}
+      <article class="member-card{% if member.image %} has-image{% endif %}">
+        {% if member.image %}
+          <img src="{{ member.image }}" alt="{{ member.name }}">
+        {% endif %}
+        <div>
+          <span>{{ member.role }}</span>
+          <strong>{{ member.name }}</strong>
+          {% if member.bio %}
+            <p>{{ member.bio }}</p>
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </section>
+
+  {% if site.collaborators.length %}
+    <section class="split-section compact-section">
+      <div>
+        <p class="eyebrow">Collaborators</p>
+        <h2>Other Musicians and Artists</h2>
+      </div>
+      <div class="list-panel">
+        {% for person in site.collaborators %}
+          <article class="show-row">
+            <div>
+              <strong>{{ person.name }}</strong>
+              <span>{{ person.role }}</span>
+              {% if person.bio %}
+                <p>{{ person.bio }}</p>
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+</main>

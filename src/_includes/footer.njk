@@ -1,0 +1,8 @@
+<footer class="site-footer">
+  <p class="footer-name">{{ site.siteTitle }}</p>
+  <div class="social-links" aria-label="Social and streaming links">
+    {% for link in site.socialLinks %}
+      <a href="{{ link.url }}">{{ link.label }}</a>
+    {% endfor %}
+  </div>
+</footer>

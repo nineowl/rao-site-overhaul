@@ -1,0 +1,24 @@
+---
+layout: base.njk
+title: Contact
+permalink: /contact/index.html
+---
+
+<main class="page-shell">
+  <section class="page-intro contact-intro">
+    <p class="eyebrow">Contact</p>
+    <h1>Contact</h1>
+    <p>For booking and inquiries, email the band or use Instagram.</p>
+  </section>
+
+  <section class="contact-grid">
+    <a class="contact-card" href="mailto:{{ site.contactEmail }}">
+      <span>Email</span>
+      <strong>{{ site.contactEmail }}</strong>
+    </a>
+    <a class="contact-card" href="{{ site.mailingListUrl }}">
+      <span>Mailing List</span>
+      <strong>Google Form</strong>
+    </a>
+  </section>
+</main>
