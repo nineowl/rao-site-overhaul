@@ -26,26 +26,35 @@
       "name": "Zarif Hasan",
       "role": "Guitar",
       "group": "main",
-      "image": "",
+      "image": "/images/profiles/Zarif.jpg",
       "bio": ""
     },
     {
       "name": "Kshitiz Risal",
       "role": "Bass",
       "group": "main",
-      "image": "",
+      "image": "/images/profiles/Kshitiz.jpg",
       "bio": ""
     },
     {
       "name": "Jeffrey Almonte",
       "role": "Drums",
       "group": "main",
-      "image": "",
+      "image": "/images/profiles/Jeffrey.jpg",
       "bio": ""
     }
   ],
   "collaborators": [],
-  "shows": [],
+  "shows": [
+    {
+      "title": "808s & Beat Breaks : RAO Album Release",
+      "date": "08/08/26",
+      "time": "6:30pm",
+      "venue": "The Local NY",
+      "location": "13-02 44th Avenue, Long Island City, NY 11101",
+      "url": "https://www.eventbrite.com/e/808s-and-beat-breaks-tickets-1992873753042?aff=oddtdtcreator&keep_tld=true"
+    }
+  ],
   "videos": [
     {
       "title": "Live at The Tubs",
