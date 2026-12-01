@@ -8,14 +8,26 @@ permalink: /gallery/index.html
   <section class="page-intro">
     <p class="eyebrow">Gallery</p>
     <h1>Gallery</h1>
-    <p>Photos load in as you scroll. Click any image to open it full-screen.</p>
   </section>
 
-  <div id="gallery" class="mosaic-grid" aria-live="polite"></div>
+  {% set layoutStyle = site.galleryLayout if site.galleryLayout in ["columns", "rows", "filmstrip"] else "filmstrip" %}
+  {% set photos = galleryImages | visibleGallery(site.galleryOrder, site.hiddenGalleryPhotos) %}
+  <div class="filmstrip-controls" hidden>
+    <button type="button" aria-label="Previous photos" aria-controls="gallery" data-scroll="-1">&larr;</button>
+    <button type="button" aria-label="Next photos" aria-controls="gallery" data-scroll="1">&rarr;</button>
+  </div>
+  <div id="gallery" class="mosaic-grid" data-layout="{{ layoutStyle }}">
+    {% for file in photos %}
+      <button class="mosaic-item" type="button" aria-label="Open RAO gallery photo {{ loop.index }}">
+        <img src="/images/gallery/{{ file | urlencode }}" alt="RAO gallery photo {{ loop.index }}"{% if loop.index > 6 %} loading="lazy"{% endif %}>
+      </button>
+    {% endfor %}
+  </div>
+  {% if not photos.length %}<p>No photos to show yet.</p>{% endif %}
 </main>
 
-<script>
-  const IMAGES = {{ galleryImages | dump | safe }};
-  const IMAGE_PATH = "/images/gallery/";
-</script>
-<script src="/gallery.js"></script>
+<dialog class="gallery-lightbox" aria-label="RAO gallery photo">
+  <button type="button" aria-label="Close photo">&times;</button>
+  <img alt="">
+</dialog>
+<script src="/gallery.js" defer></script>

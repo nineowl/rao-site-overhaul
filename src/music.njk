@@ -11,10 +11,22 @@ permalink: /music/index.html
     <p>Listen on Bandcamp or use the streaming links below.</p>
   </section>
 
-  <section class="music-layout">
-    <div class="embed-frame">
-      <iframe src="{{ site.bandcampEmbed }}" seamless></iframe>
-    </div>
+  {% set player = site.bandcampEmbed | bandcampPlayer %}
+  <section class="music-layout{% if not player and not site.featuredMusic.url %} links-only{% endif %}">
+    {% if player or site.featuredMusic.url %}
+      <div class="embed-frame">
+        {% if site.featuredMusic.title %}<h2>{{ site.featuredMusic.title }}</h2>{% endif %}
+        {% if site.featuredMusic.description %}<p>{{ site.featuredMusic.description }}</p>{% endif %}
+        {% if player %}
+          <div class="bandcamp-player">
+            <iframe src="{{ player }}" title="{{ site.featuredMusic.title or 'Bandcamp player' }}" loading="lazy"></iframe>
+          </div>
+        {% endif %}
+        {% if site.featuredMusic.url %}
+          <a class="button-link ghost" href="{{ site.featuredMusic.url }}">{{ site.featuredMusic.linkLabel or "Listen on Bandcamp" }}</a>
+        {% endif %}
+      </div>
+    {% endif %}
 
     <div class="copy-block stream-panel">
       <h2>Links</h2>

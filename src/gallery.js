@@ -1,51 +1,46 @@
 const gallery = document.getElementById("gallery");
-let index = 0;
-const BATCH_SIZE = 8;
-
-const lightbox = document.createElement("div");
-lightbox.className = "lightbox hidden";
-lightbox.innerHTML = '<img alt="Expanded RAO gallery photo">';
-document.body.appendChild(lightbox);
-
-function closeLightbox() {
-  lightbox.classList.add("hidden");
+const lightbox = document.querySelector(".gallery-lightbox");
+const expanded = lightbox.querySelector("img");
+const previewLayout = new URLSearchParams(location.search).get("layout");
+if (["columns", "rows", "filmstrip"].includes(previewLayout)) {
+  gallery.dataset.layout = previewLayout;
 }
 
-lightbox.addEventListener("click", closeLightbox);
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeLightbox();
-});
+if (gallery.dataset.layout === "filmstrip") {
+  const controls = document.querySelector(".filmstrip-controls");
+  const [previous, next] = controls.querySelectorAll("button");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
-function imageLabel(filename) {
-  return "RAO live photo " + filename.replace(/\.[^.]+$/, "").replace(/[-_]/g, " ");
-}
+  function updateControls() {
+    const end = gallery.scrollWidth - gallery.clientWidth;
+    controls.hidden = end <= 1;
+    previous.setAttribute("aria-disabled", String(gallery.scrollLeft <= 1));
+    next.setAttribute("aria-disabled", String(gallery.scrollLeft >= end - 1));
+  }
 
-function loadImages() {
-  for (let i = 0; i < BATCH_SIZE && index < IMAGES.length; i += 1, index += 1) {
-    const wrapper = document.createElement("div");
-    wrapper.className = "mosaic-item";
-
-    const img = document.createElement("img");
-    img.src = IMAGE_PATH + IMAGES[index];
-    img.alt = imageLabel(IMAGES[index]);
-    img.loading = "lazy";
-
-    img.addEventListener("click", () => {
-      const expanded = lightbox.querySelector("img");
-      expanded.src = img.src;
-      expanded.alt = img.alt;
-      lightbox.classList.remove("hidden");
+  controls.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-scroll]");
+    if (!button || button.getAttribute("aria-disabled") === "true") return;
+    gallery.scrollBy({
+      left: Number(button.dataset.scroll) * gallery.clientWidth * 0.85,
+      behavior: reducedMotion.matches ? "instant" : "smooth"
     });
+  });
 
-    wrapper.appendChild(img);
-    gallery.appendChild(wrapper);
-  }
+  gallery.addEventListener("scroll", updateControls, { passive: true });
+  new ResizeObserver(updateControls).observe(gallery);
+  updateControls();
 }
 
-window.addEventListener("scroll", () => {
-  if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 360) {
-    loadImages();
-  }
+gallery.addEventListener("click", (event) => {
+  const photo = event.target.closest(".mosaic-item")?.querySelector("img");
+  if (!photo) return;
+  expanded.src = photo.currentSrc || photo.src;
+  expanded.alt = photo.alt;
+  lightbox.showModal();
 });
 
-loadImages();
+lightbox.querySelector("button").addEventListener("click", () => lightbox.close());
+lightbox.addEventListener("click", (event) => {
+  if (event.target === lightbox) lightbox.close();
+});

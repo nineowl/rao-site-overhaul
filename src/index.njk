@@ -39,27 +39,11 @@ home: true
       <p class="eyebrow">Upcoming Shows</p>
       <h2>Shows</h2>
     </div>
-    <div class="list-panel">
-      {% if site.shows.length %}
-        {% for show in site.shows %}
-          <article class="show-row">
-            <div>
-              {% if show.title %}
-                <strong>{{ show.title }}</strong>
-              {% endif %}
-              <strong>{{ show.date | readableDate }}{% if show.time %} / {{ show.time }}{% endif %}</strong>
-              <span>{{ show.venue }}{% if show.location %} - {{ show.location }}{% endif %}</span>
-            </div>
-            {% if show.url %}
-              <a href="{{ show.url }}">More Info</a>
-            {% endif %}
-          </article>
-        {% endfor %}
-      {% else %}
-        <p class="empty-state">{{ site.emptyShowsText }}</p>
-      {% endif %}
-    </div>
+    {% include "show-list.njk" %}
   </section>
+
+  {% set video = site.videos | featuredVideo(site.featuredVideoId) %}
+  {% if video %}{% include "featured-video.njk" %}{% endif %}
 
   <section class="feature-grid">
     <a class="feature-card" href="/members/">

@@ -11,12 +11,20 @@ permalink: /video/index.html
     <p>Live videos and performance recordings.</p>
   </section>
 
+  {% set featured = site.videos | featuredVideo(site.featuredVideoId) %}
+  {% if featured %}
+    {% set video = featured %}
+    {% include "featured-video.njk" %}
+  {% endif %}
   <section class="video-grid" aria-label="RAO videos">
     {% for video in site.videos %}
-      <article class="video-item">
-        <iframe src="https://www.youtube.com/embed/{{ video.youtubeId }}" title="{{ video.title }}" allowfullscreen></iframe>
-        <h2>{{ video.title }}</h2>
-      </article>
+      {% set id = video.youtubeId | youtubeId %}
+      {% if id and (not featured or id != (featured.youtubeId | youtubeId)) %}
+        <article class="video-item">
+          {% include "video-player.njk" %}
+          <h2>{{ video.title }}</h2>
+        </article>
+      {% endif %}
     {% endfor %}
   </section>
 </main>

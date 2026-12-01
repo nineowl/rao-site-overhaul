@@ -1,0 +1,13 @@
+<article class="show-row" data-show data-date="{{ show.date | dateKey }}" data-end-date="{{ show.endDate | dateKey }}">
+  <div>
+    {% if show.title %}<strong>{{ show.title }}</strong>{% endif %}
+    <strong>
+      {{ show.date | readableDate or "Date to be announced" }}
+      {% if show.endDate and (show.endDate | dateKey) > (show.date | dateKey) %}&ndash; {{ show.endDate | readableDate }}{% endif %}
+      {% if show.time %} / {{ show.time }}{% endif %}
+    </strong>
+    <span>{{ show.venue }}{% if show.location %} - {{ show.location }}{% endif %}</span>
+    {% if show.notes %}<p class="show-notes">{{ show.notes }}</p>{% endif %}
+  </div>
+  {% if show.url %}<a href="{{ show.url }}">{{ show.linkLabel or "More Info" }}</a>{% endif %}
+</article>

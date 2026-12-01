@@ -1,0 +1,17 @@
+{% set listings = site.shows | groupShows %}
+<div data-show-list>
+  <section class="list-panel full-list" aria-label="Upcoming shows">
+    <div data-show-group="upcoming">
+      {% for show in listings.upcoming %}{% include "show-row.njk" %}{% endfor %}
+      {% for show in listings.undated %}{% include "show-row.njk" %}{% endfor %}
+    </div>
+    <p class="empty-state" data-empty-shows{% if listings.upcoming.length or listings.undated.length %} hidden{% endif %}>{{ site.emptyShowsText }}</p>
+  </section>
+  <section class="show-archive" data-show-archive{% if home or not listings.past.length %} hidden{% endif %}>
+    <h2>Past Shows</h2>
+    <div class="list-panel full-list" data-show-group="past">
+      {% for show in listings.past %}{% include "show-row.njk" %}{% endfor %}
+    </div>
+  </section>
+</div>
+<script type="module" src="/show-list.js"></script>
