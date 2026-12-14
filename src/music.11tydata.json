@@ -1,0 +1,15 @@
+{
+  "albumLinks": {
+    "bandcampPath": "/album=3858257627/",
+    "bandcampUrl": "https://raoastralocean.bandcamp.com/album/astral-ocean",
+    "services": [
+      { "label": "Spotify", "url": "https://open.spotify.com/album/14Hs0e7BHaAALDHFCmFiPy" },
+      { "label": "Apple Music", "url": "https://music.apple.com/us/album/astral-ocean/6796754574" },
+      { "label": "YouTube", "url": "https://www.youtube.com/playlist?list=OLAK5uy_nJGks7ywqFBdoYzFQ0Sv69lciDvdRmEf0" },
+      { "label": "Qobuz", "url": "https://www.qobuz.com/us-en/album/astral-ocean-rao/o2e40r5sejzs4" },
+      { "label": "TIDAL", "url": "https://tidal.com/album/548177350" },
+      { "label": "Deezer", "url": "https://www.deezer.com/album/1043176932" },
+      { "label": "Amazon Music", "url": "https://music.amazon.com/albums/B0HCD7TKHF" }
+    ]
+  }
+}

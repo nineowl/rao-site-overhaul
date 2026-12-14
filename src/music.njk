@@ -5,36 +5,32 @@ permalink: /music/index.html
 ---
 
 <main class="page-shell music-page">
-  <section class="page-intro">
-    <p class="eyebrow">Music</p>
-    <h1>Music</h1>
-    <p>Listen on Bandcamp or use the streaming links below.</p>
-  </section>
+  <h1>Music</h1>
 
   {% set player = site.bandcampEmbed | bandcampPlayer %}
-  <section class="music-layout{% if not player and not site.featuredMusic.url %} links-only{% endif %}">
-    {% if player or site.featuredMusic.url %}
-      <div class="embed-frame">
-        {% if not player and site.featuredMusic.title %}<h2>{{ site.featuredMusic.title }}</h2>{% endif %}
-        {% if site.featuredMusic.description %}<p>{{ site.featuredMusic.description }}</p>{% endif %}
-        {% if player %}
-          <div class="bandcamp-player">
-            <iframe src="{{ player }}" title="{{ site.featuredMusic.title or 'Bandcamp player' }}" loading="lazy"></iframe>
-          </div>
-        {% endif %}
-        {% if site.featuredMusic.url %}
-          <a class="button-link ghost" href="{{ site.featuredMusic.url }}">{{ site.featuredMusic.linkLabel or "Listen on Bandcamp" }}</a>
-        {% endif %}
-      </div>
-    {% endif %}
 
-    <div class="copy-block stream-panel">
-      <h2>Links</h2>
-      <div class="stacked-links">
-        {% for link in site.socialLinks %}
-          <a href="{{ link.url }}">{{ link.label }}</a>
-        {% endfor %}
-      </div>
-    </div>
-  </section>
+  <div class="music-release">
+    {% if player or site.featuredMusic.url %}
+      {% if not player and site.featuredMusic.title %}<h2>{{ site.featuredMusic.title }}</h2>{% endif %}
+      {% if site.featuredMusic.description %}<p>{{ site.featuredMusic.description }}</p>{% endif %}
+      {% if player %}
+        <div class="bandcamp-player">
+          <iframe src="{{ player }}" title="{{ site.featuredMusic.title or 'Bandcamp player' }}" loading="lazy"></iframe>
+        </div>
+      {% endif %}
+      {% if site.featuredMusic.url %}
+        <a class="button-link ghost" href="{{ site.featuredMusic.url }}">{{ site.featuredMusic.linkLabel or "Listen on Bandcamp" }}</a>
+      {% endif %}
+    {% endif %}
+    {% if (player and albumLinks.bandcampPath in player) or (not player and site.featuredMusic.url == albumLinks.bandcampUrl) %}
+      <nav class="music-platforms" aria-label="Streaming platforms">
+        <span>Also on</span>
+        <div class="music-platform-links">
+          {% for link in albumLinks.services %}
+            <a href="{{ link.url }}">{{ link.label }}</a>
+          {% endfor %}
+        </div>
+      </nav>
+    {% endif %}
+  </div>
 </main>

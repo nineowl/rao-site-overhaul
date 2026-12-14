@@ -437,33 +437,57 @@ p {
   color: var(--muted);
 }
 
-.music-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 350px) minmax(0, 1fr);
-  gap: 36px;
-  align-items: start;
-}
-
-.embed-frame {
-  display: grid;
-  justify-items: center;
-  gap: 12px;
-  min-width: 0;
+.music-page > h1 {
+  max-width: none;
+  margin-bottom: 24px;
+  font-size: 3.5rem;
   text-align: center;
 }
 
-.embed-frame > p {
+.music-release {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: min(100%, 350px);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.music-release > p {
   margin: 0;
 }
 
-.embed-frame .button-link {
+.music-release .button-link {
   justify-content: center;
   max-width: 100%;
   overflow-wrap: anywhere;
 }
 
-.music-layout.links-only {
-  grid-template-columns: minmax(0, 1fr);
+.music-platforms {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.music-platform-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 12px;
+  margin-top: 2px;
+}
+
+.music-platforms a {
+  display: inline-flex;
+  min-height: 30px;
+  align-items: center;
+  color: var(--cyan);
+  text-underline-offset: 0.2em;
+}
+
+.music-platforms a:hover,
+.music-platforms a:focus-visible {
+  color: var(--cyan-bright);
 }
 
 .bandcamp-player {
@@ -477,25 +501,6 @@ p {
   height: 470px;
   height: calc(100cqw + 120px);
   border: 0;
-}
-
-.stream-panel h2 {
-  margin: 0 0 14px;
-  font-size: 1.5rem;
-  letter-spacing: 0;
-}
-
-@media (max-width: 700px) {
-  .music-layout {
-    grid-template-columns: minmax(0, 350px);
-    justify-content: center;
-    gap: 24px;
-  }
-
-  .embed-frame + .stream-panel {
-    border-top: 1px solid var(--line);
-    padding-top: 18px;
-  }
 }
 
 .video-grid {
