@@ -19,7 +19,11 @@
   },
   "contactEmail": "raoastralocean@gmail.com",
   "mailingListUrl": "https://forms.gle/P36bydGbaK2X4PDs9",
-  "bandcampEmbed": "https://bandcamp.com/EmbeddedPlayer/track=2810984224/size=large/bgcol=333333/linkcol=4ec5ec/tracklist=false/transparent=true/",
+  "bandcampEmbed": "https://bandcamp.com/EmbeddedPlayer/album=3858257627/size=large/bgcol=333333/linkcol=4ec5ec/tracklist=false/transparent=true/",
+  "featuredMusic": {
+    "title": "ASTRAL OCEAN",
+    "url": "https://raoastralocean.bandcamp.com/album/astral-ocean"
+  },
   "emptyShowsText": "No shows scheduled at the moment.",
   "members": [
     {
