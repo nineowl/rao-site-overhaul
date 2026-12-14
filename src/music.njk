@@ -15,7 +15,7 @@ permalink: /music/index.html
   <section class="music-layout{% if not player and not site.featuredMusic.url %} links-only{% endif %}">
     {% if player or site.featuredMusic.url %}
       <div class="embed-frame">
-        {% if site.featuredMusic.title %}<h2>{{ site.featuredMusic.title }}</h2>{% endif %}
+        {% if not player and site.featuredMusic.title %}<h2>{{ site.featuredMusic.title }}</h2>{% endif %}
         {% if site.featuredMusic.description %}<p>{{ site.featuredMusic.description }}</p>{% endif %}
         {% if player %}
           <div class="bandcamp-player">
